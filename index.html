@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz - My man has two jobs! | Teacher Popcorn</title>
+<meta name="description" content="Quiz grátis pra praticar a frase do vídeo: My man has two jobs!">
+<style>
+  :root { --red:#c8322b; --cream:#fff6e6; --ink:#2a1a14; --kraft:#d9b382; --ok:#2e8b57; --no:#c8322b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink);
+         background: repeating-linear-gradient(90deg, var(--red) 0 44px, var(--cream) 44px 88px); min-height:100vh;
+         display:flex; align-items:flex-start; justify-content:center; padding:20px 14px 40px; }
+  main { width:100%; max-width:520px; background:var(--cream); border-radius:22px; padding:24px 20px 26px;
+         box-shadow:0 12px 40px rgba(0,0,0,.35); border:3px solid var(--ink); }
+  .tag { display:inline-block; background:var(--ink); color:var(--cream); font-size:13px; font-weight:700; letter-spacing:.06em;
+         padding:5px 10px; border-radius:99px; text-transform:uppercase; }
+  h1 { font-size:27px; line-height:1.15; margin:14px 0 6px; }
+  h2 { font-size:21px; line-height:1.25; margin:14px 0 14px; }
+  p { font-size:17px; line-height:1.45; margin:8px 0; }
+  .en { color:var(--red); font-weight:800; }
+  .bar { height:8px; background:#ead9bd; border-radius:99px; overflow:hidden; margin:14px 0 2px; }
+  .bar i { display:block; height:100%; background:var(--red); width:0; transition:width .3s; }
+  button { font:inherit; cursor:pointer; }
+  .opt { display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--ink); border-radius:14px;
+         padding:14px 14px; margin:10px 0; font-size:17px; font-weight:600; color:var(--ink); }
+  .opt:disabled { cursor:default; opacity:1; }
+  .opt.ok { background:#dff3e6; border-color:var(--ok); }
+  .opt.no { background:#fbe1df; border-color:var(--no); }
+  .why { background:var(--kraft); border-radius:14px; padding:12px 14px; margin-top:12px; font-size:16px; line-height:1.4; }
+  .go { display:block; width:100%; background:var(--red); color:#fff; border:0; border-radius:14px; padding:15px; font-size:18px;
+        font-weight:800; margin-top:16px; }
+  .ghost { display:block; width:100%; background:transparent; color:var(--ink); border:2px solid var(--ink); border-radius:14px;
+           padding:13px; font-size:17px; font-weight:700; margin-top:10px; text-align:center; text-decoration:none; }
+  .score { font-size:54px; font-weight:900; color:var(--red); margin:6px 0 0; }
+  .small { font-size:14px; opacity:.75; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">🍿 Teacher Popcorn</span>
+
+  <section id="inicio">
+    <h1>Quiz: <span class="en">My man has two jobs!</span></h1>
+    <p>8 perguntas rápidas sobre o vídeo de Todo Mundo Odeia o Chris: pronúncia, vocabulário e o grammar sem dormir.</p>
+    <p class="small">Leva uns 2 minutos. Não precisa cadastrar nada.</p>
+    <button class="go" id="comecar">Começar</button>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <p class="small" id="conta"></p>
+    <h2 id="perg"></h2>
+    <div id="ops"></div>
+    <div class="why" id="why" hidden></div>
+    <button class="go" id="prox" hidden>Próxima</button>
+  </section>
+
+  <section id="fim" hidden>
+    <h1>Pronto!</h1>
+    <p class="score" id="nota"></p>
+    <p id="msg"></p>
+    <p>Agora fala em voz alta, num bloco só: <span class="en">My man has two jobs!</span></p>
+    <hr style="border:0;border-top:2px dashed var(--ink);margin:20px 0 14px">
+    <h2>Quer saber mais sobre as aulas?</h2>
+    <p>Este quiz é grátis e continua sendo. Se você quiser ter aulas de inglês com professor, é só chamar.</p>
+    <a class="go" style="text-align:center;text-decoration:none" href="https://ig.me/m/teacherpopcorn" target="_blank" rel="noopener">Quero saber das aulas</a>
+    <button class="ghost" id="nao">Não, obrigado</button>
+  </section>
+
+  <section id="obrigado" hidden>
+    <h1>Fechado! 🍿</h1>
+    <p>Valeu por acompanhar a página. Logo tem mais uma frase de série ou de filme por lá.</p>
+    <p class="small">Se quiser refazer o quiz, é só recarregar a página.</p>
+  </section>
+</main>
+
+<script>
+const Q = [
+  { p: 'No original, a Rochelle fala "meu marido"?',
+    o: ['Sim: "my husband"', 'Não: ela fala "my man"', 'Não: ela fala "my boy"'],
+    c: 1, w: 'A fala é "My man has two jobs!". "My man" é "meu homem", um jeito mais informal. Marido mesmo é "husband".' },
+  { p: 'Como soa o "man" no inglês americano?',
+    o: ['"mân", igual ao começo de "manhã"', '"mêin", rimando com "trem"', '"MÉ-ân", com um É bem aberto'],
+    c: 2, w: 'A boca abre num É: "MÉ-ân". Se sair "mân", fica com cara de português.' },
+  { p: 'E o "jobs"?',
+    o: ['"djabz": som de A e um Z no final', '"djóbs", com Ó e S', '"jó-bis", com um i no meio'],
+    c: 0, w: 'No inglês americano esse O soa como A: "djabz". E o S do final vibra, vira Z.' },
+  { p: 'Na frase, o "has" soa como...',
+    o: ['"ás", sem o H', '"réz": H soprado e Z no final', '"rás", com S de "sapo"'],
+    c: 1, w: 'O H é soprado (lembra o nosso R de "rato") e o S vira Z: "réz". Tudo junto: "mai-MÉ-ân-réz TU DJABZ".' },
+  { p: 'O que quer dizer "husband"?',
+    o: ['Homem', 'Namorado', 'Marido'],
+    c: 2, w: '"Husband" é marido. "Man" é homem, e "my man" é o jeito informal que a Rochelle usa.' },
+  { p: 'JOB ou WORK: qual frase está certa?',
+    o: ['I have two works.', 'I have two jobs.', 'I job at a bank.'],
+    c: 1, w: '"Job" é o emprego, e dá pra contar: two jobs. "Work" é o trabalho em geral ou o verbo: I work.' },
+  { p: 'Grammar sem dormir. "My man" é "ele". Complete: "My man ___ two jobs."',
+    o: ['have', 'haves', 'has'],
+    c: 2, w: 'Com he, she e it o verbo ganha S. E o "have" é especial: vira "has".' },
+  { p: 'E agora: "We ___ two jobs."',
+    o: ['have', 'has', 'haves'],
+    c: 0, w: 'I, you, we e they: "have". Só he, she e it usam "has".' }
+];
+let i = 0, acertos = 0;
+const $ = id => document.getElementById(id);
+function mostra() {
+  const q = Q[i];
+  $('prog').style.width = (i / Q.length * 100) + '%';
+  $('conta').textContent = 'Pergunta ' + (i + 1) + ' de ' + Q.length;
+  $('perg').textContent = q.p;
+  $('why').hidden = true; $('prox').hidden = true;
+  const ops = $('ops'); ops.innerHTML = '';
+  q.o.forEach((t, k) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = t;
+    b.onclick = () => responde(k); ops.appendChild(b);
+  });
+}
+function responde(k) {
+  const q = Q[i], bs = [...$('ops').children];
+  bs.forEach(b => b.disabled = true);
+  bs[q.c].classList.add('ok');
+  if (k === q.c) acertos++; else bs[k].classList.add('no');
+  $('why').textContent = (k === q.c ? 'Isso! ' : 'Quase. ') + q.w; $('why').hidden = false;
+  $('prox').textContent = i === Q.length - 1 ? 'Ver resultado' : 'Próxima'; $('prox').hidden = false;
+}
+$('comecar').onclick = () => { $('inicio').hidden = true; $('quiz').hidden = false; mostra(); };
+$('prox').onclick = () => {
+  i++;
+  if (i < Q.length) return mostra();
+  $('quiz').hidden = true; $('fim').hidden = false;
+  $('nota').textContent = acertos + ' de ' + Q.length;
+  $('msg').textContent = acertos === Q.length ? 'Gabaritou. A Rochelle ia ficar orgulhosa.'
+    : acertos >= 5 ? 'Mandou bem. Revê o vídeo uma vez e você fecha tudo.'
+    : 'Vale rever o vídeo com calma e tentar de novo.';
+  window.scrollTo(0, 0);
+};
+$('nao').onclick = () => { $('fim').hidden = true; $('obrigado').hidden = false; window.scrollTo(0, 0); };
+</script>
+</body>
+</html>
